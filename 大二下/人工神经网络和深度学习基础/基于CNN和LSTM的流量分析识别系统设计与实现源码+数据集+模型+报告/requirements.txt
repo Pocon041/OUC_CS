@@ -1,0 +1,5 @@
+numpy==1.19.1 
+pandas
+scipy  
+scikit-learn==1.2.0
+tensorflow==1.15.5

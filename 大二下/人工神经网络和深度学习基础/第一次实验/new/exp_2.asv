@@ -1,0 +1,86 @@
+%% 训练神经网络
+
+clc ;close;clear;
+
+midi = readmidi('kalong.mid');
+notes = midiInfo(midi,0);
+
+% 假设数据已载入到变量note中
+samples = notes(:, 3:6)'; % 提取第三到第六列,并转置，生成样本合集
+
+% 构建输入输出（当前样本预测下一个样本）
+X = samples(:, 1:end-1); % 输入：前N-1个样本
+Y = samples(:, 2:end);   % 输出：第N个样本
+
+window_size = 226 ;
+
+% 创建BP网络
+net = feedforwardnet([50,35,50]); % 使用 feedforwardnet 创建网络
+net.trainParam.epochs = 20000;
+net.trainParam.goal = 1e-6;
+
+% 训练网络
+net = train(net, X, Y);
+
+%% 滚动预测
+
+% 没有改变过的样本
+original_samples = samples;
+% 加上了预测样本后的总样本
+expanded_samples = original_samples;
+
+pred_step = 50; % 预测步数
+
+all_pred = [];
+
+for i = 1:pred_step
+    % 得到窗口大小的预测样本
+    windows_input = expanded_samples(:,end-window_size+1:end);
+    % 预测下一个样本，输出的有N-1个样本
+    pred = net(windows_input);
+    % 给第1，2个特征取整
+    pred(1,1:end) = round(pred(1,1:end));
+    pred(2,1:end) = round(pred(2,1:end));
+    % 得到所需要的最后一个样本
+    true_pred = pred(:,end);
+    % 规范预测的样本
+    constrained_pred = constrain(true_pred);
+    % 扩充样本集
+    expanded_samples = [expanded_samples,true_pred];
+    % 储存预测的样本
+    all_pred = [all_pred, constrained_pred];
+
+    % 重新训练神经网络
+    net = train(net, X, Y);
+
+end
+
+%% 对预测出来的样本规格进行限制
+
+function constrain_pred = constrain(pred)
+    pred = double(pred);
+
+    for i = 1:size(pred,2)
+        if pred(3,i)<=pred(4,i)
+            pred(4,i) = pred(3,i)+0.5;
+            pred(4,i) = max(pred(4,i), pred(3,i) + 0.5);
+        end
+        if pred(2,i)<0
+            pred(2,i) = 0;
+        end
+        if pred(2,i)>100
+            pred(2,i) = 100;
+        end
+        if pred(1,i)<0
+            pred(1,i) = 50;
+        end
+        if pred(1,i)>85
+            pred(1,i) = 75;
+        end
+    end
+    % assert(all(pred(4,:) > pred(3,:)), '约束未完全生效');
+    constrain_pred = pred;
+end
+
+
+
