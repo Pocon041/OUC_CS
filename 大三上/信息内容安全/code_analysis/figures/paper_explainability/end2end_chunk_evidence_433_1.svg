@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="531.112266pt" height="78.2784pt" viewBox="0 0 531.112266 78.2784" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-06-20T23:56:46.148243</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 78.2784 
+L 531.112266 78.2784 
+L 531.112266 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 1.798641 37.631232 
+L 392.398641 37.631232 
+L 392.398641 3.701952 
+L 1.798641 3.701952 
+z
+" clip-path="url(#p3beffe4d6c)" style="fill: #cc79a7; opacity: 0.293821"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 47.889441 25.567488 
+L 95.343199 25.567488 
+L 95.343199 17.273664 
+L 47.889441 17.273664 
+z
+" clip-path="url(#p3beffe4d6c)" style="fill: #cc79a7; opacity: 0.95"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 1.798641 75.330432 
+L 392.398641 75.330432 
+L 392.398641 41.401152 
+L 1.798641 41.401152 
+z
+" clip-path="url(#p3beffe4d6c)" style="fill: #cc79a7; opacity: 0.3"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 47.889441 63.266688 
+L 96.714441 63.266688 
+L 96.714441 54.972864 
+L 47.889441 54.972864 
+z
+" clip-path="url(#p3beffe4d6c)" style="fill: #cc79a7; opacity: 0.95"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #4b5563" x="33.046641" y="23.133037" transform="rotate(-0 33.046641 23.133037)">1-7</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #111827" x="109.213641" y="22.930209" transform="rotate(-0 109.213641 22.930209)">static int decode_frame(AVCodecContext *avctx, void *data, int *data_size, AVPacket *avpkt) { ...</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #4b5563" x="33.046641" y="60.832237" transform="rotate(-0 33.046641 60.832237)">106-114</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #111827" x="109.213641" y="60.748659" transform="rotate(-0 109.213641 60.748659)">x += run; } // interlaced, skip every second line</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3beffe4d6c">
+   <rect x="1.798641" y="1.44" width="390.6" height="75.3984"/>
+  </clipPath>
+ </defs>
+</svg>

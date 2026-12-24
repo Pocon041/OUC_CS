@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="393.48pt" height="143.6976pt" viewBox="0 0 393.48 143.6976" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-06-20T23:56:45.897745</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 143.6976 
+L 393.48 143.6976 
+L 393.48 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 1.44 23.970816 
+L 392.04 23.970816 
+L 392.04 2.848176 
+L 1.44 2.848176 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #bbad6d; opacity: 0.18"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 42.453 16.225848 
+L 69.379348 16.225848 
+L 69.379348 11.531928 
+L 42.453 11.531928 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #0072b2; opacity: 0.95"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 1.44 47.440416 
+L 392.04 47.440416 
+L 392.04 26.317776 
+L 1.44 26.317776 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #c2b369; opacity: 0.18"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 42.453 39.695448 
+L 70.681137 39.695448 
+L 70.681137 35.001528 
+L 42.453 35.001528 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #0072b2; opacity: 0.95"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 1.44 70.910016 
+L 392.04 70.910016 
+L 392.04 49.787376 
+L 1.44 49.787376 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #c3b369; opacity: 0.18"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 42.453 63.165048 
+L 70.884761 63.165048 
+L 70.884761 58.471128 
+L 42.453 58.471128 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #0072b2; opacity: 0.95"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 1.44 94.379616 
+L 392.04 94.379616 
+L 392.04 73.256976 
+L 1.44 73.256976 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #dac65b; opacity: 0.18"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 42.453 86.634648 
+L 74.854311 86.634648 
+L 74.854311 81.940728 
+L 42.453 81.940728 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #0072b2; opacity: 0.95"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 1.44 117.849216 
+L 392.04 117.849216 
+L 392.04 96.726576 
+L 1.44 96.726576 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #ead34c; opacity: 0.18"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 42.453 110.104248 
+L 77.607 110.104248 
+L 77.607 105.410328 
+L 42.453 105.410328 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #0072b2; opacity: 0.95"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 1.44 141.318816 
+L 392.04 141.318816 
+L 392.04 120.196176 
+L 1.44 120.196176 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #e1cc55; opacity: 0.18"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 42.453 133.573848 
+L 76.122886 133.573848 
+L 76.122886 128.879928 
+L 42.453 128.879928 
+z
+" clip-path="url(#pfebacc5089)" style="fill: #0072b2; opacity: 0.95"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #4b5563" x="31.1256" y="15.733645" transform="rotate(-0 31.1256 15.733645)">43</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #111827" x="89.325" y="15.530817" transform="rotate(-0 89.325 15.530817)">g_free(cmd);</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #4b5563" x="31.1256" y="39.203245" transform="rotate(-0 31.1256 39.203245)">61</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #111827" x="89.325" y="39.000417" transform="rotate(-0 89.325 39.000417)">g_free(cmd);</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #4b5563" x="31.1256" y="62.672845" transform="rotate(-0 31.1256 62.672845)">171</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #111827" x="89.325" y="62.470017" transform="rotate(-0 89.325 62.470017)">qmp_eventwait("STOP");</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #4b5563" x="31.1256" y="86.142445" transform="rotate(-0 31.1256 86.142445)">207</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #111827" x="89.325" y="85.939617" transform="rotate(-0 89.325 85.939617)">qtest_memread(to, start_address, &amp;dest_byte_b, 1);</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #4b5563" x="31.1256" y="109.612045" transform="rotate(-0 31.1256 109.612045)">209</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #111827" x="89.325" y="109.528467" transform="rotate(-0 89.325 109.528467)">usleep(10 * 1000);</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.5px; font-family: 'DejaVu Sans Mono'; text-anchor: end; fill: #4b5563" x="31.1256" y="133.081645" transform="rotate(-0 31.1256 133.081645)">211</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 7.2px; font-family: 'DejaVu Sans Mono'; text-anchor: start; fill: #111827" x="89.325" y="132.897942" transform="rotate(-0 89.325 132.897942)">} while (dest_byte_a == dest_byte_b);</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfebacc5089">
+   <rect x="1.44" y="1.44" width="390.6" height="140.8176"/>
+  </clipPath>
+ </defs>
+</svg>

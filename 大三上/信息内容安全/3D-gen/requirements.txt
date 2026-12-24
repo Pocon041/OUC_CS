@@ -1,0 +1,11 @@
+torch>=2.1
+numpy>=1.24
+Pillow>=10.0
+tqdm>=4.66
+scikit-image>=0.22
+trimesh>=4.0
+diffusers>=0.27
+transformers>=4.39
+accelerate>=0.28
+safetensors>=0.4
+rembg[gpu]>=2.0

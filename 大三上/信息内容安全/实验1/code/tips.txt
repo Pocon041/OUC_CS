@@ -1,0 +1,1 @@
+由于线上docker容器不联网，所以我这里使用export_standalone_model讲训练好的.pth文件导出为pytorchscript，避免引入第三方库timm，导致线上环境在安装依赖的时候出错。
