@@ -1,0 +1,358 @@
+\documentclass{article} 
+
+\usepackage{ctex}[UTF8]
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage[colorlinks,linkcolor=blue]{hyperref}
+
+\begin{document}
+
+    \begin{titlepage}
+        \centering
+
+        \rule{\textwidth}{1pt}
+        \vspace{0.2\textheight}
+        
+        %标题
+
+        {\Huge 离散数学实验一 }
+
+        \vspace{0.05\textheight}
+
+        {\Large 可图化、可简单图化、连通性的判别及图的矩阵表达}
+
+        \vspace{0.025\textheight}
+
+        \rule{0.83\textwidth}{0.4pt}
+
+        \vspace{0.1\textheight}
+
+        %作者
+
+        {\Large  \textsc{陈中浩}}
+
+        \vfill
+
+        {\large 日期: \today}
+        \vspace{0.1\textheight}
+
+        \rule{\textwidth}{1pt}
+
+    \end{titlepage}
+
+    \section*{实验题目}
+    可图化、可简单图化、连通性的判别及图的矩阵表达
+    \section{实验目的}
+        \begin{enumerate}
+            \item 掌握可图化的定义及判断方法
+            \item 掌握可简单图化的定义及判断方法
+            \item 掌握连通图的判断方法
+            \item 掌握图的矩阵表达
+        \end{enumerate}
+
+    \section{实验要求}
+        \begin{enumerate}
+            \item 给定非负整数序列（例如：(4,2,2,2,2)）。
+            \item 判断此非负整数序列是否是可图化的，是否是可简单图化的
+            \item 请利用Havel定理（定理3）输出判断的过程与结果
+            \item 如果可简单图化，请输出其中一个简单图的相邻矩阵，并判断该图是否连通
+        \end{enumerate}
+
+    \section{实验内容和实验步骤}
+        \subsection{需求分析}
+            \begin{enumerate}
+                \item 输入一个度数列，其中每个数都是正整数。
+                
+                \includegraphics[scale = 0.8]{1.png}
+                \item 判断该图是否可简单图化。
+                
+
+                \item 得到一个简单图的相邻矩阵。
+                
+                \includegraphics[scale = 0.8]{2.png}
+                \item 判断该图是否连通。输出是或否
+                
+                \includegraphics[scale = 1]{3.png}
+            \end{enumerate}
+        \subsection{概要设计}
+        语言选用了c\#，主要运用了二维List用来存储图，一维List来存储度数列。
+            \begin{enumerate}
+                \item 输入处理
+                
+                避免额外输入点的个数，使用split(' ')将输入以空格的形式分割开，读入度数列中。并判断数据是否有效（是否为非负整数）
+                \item 可图画判断
+                
+                该过程判断是否可图化：点的最大度数是否小于n，是否有奇数个奇度点。
+                \item 可简单图化判断同时构造相邻矩阵
+                
+                即IsGraphical函数。运用了Havel定理。对节点进行编号，先每次同时对节点和编号进行从大到小的排序，然后将后Δv0个点与v0进行连边。如此重复直到度数列都为0，则可简单图化；否则不可简单图化。
+                \item 相邻矩阵输出
+                
+                两层循环即可
+                \item 连通性判断
+                
+                利用了深度优先搜索判断图的连通性。每次得到一个图的极大路径并将所经过的点标记为已访问，回溯后依据分支可得到一个连通分支的所有极大路径。故如果这个图连通分支为1，即是连通图的话，可以遍历这个图的所有点。
+                所以判断是否遍历了图的所有点判断是否为连通图。
+            \end{enumerate}
+        \subsection{详细设计}
+            \begin{lstlisting}
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+	//程序入口
+	static void Main()
+	{
+		List<int> degrees = new List<int>();
+		Console.WriteLine("请输入非负度数列，用空格分隔，按回车键结束：");
+
+		string input = Console.ReadLine();
+
+		if (input == null) 
+		{
+			return;
+		}
+		//按照空格分开输入部分
+		string[] inputs = input.Split(' ');
+
+		foreach (string str in inputs)
+		{
+			if (int.TryParse(str, out int number))
+			{
+				if (number < 0) { return; }
+				degrees.Add(number);  
+			}
+			else
+			{
+				Console.WriteLine($"'{str}' 不是有效的整数，已跳过。");
+			}
+		}
+		//判断图是否连通
+		if (IsGraphical(degrees, out int[,] adjMatrix))
+		{
+			Console.WriteLine("该度数序列可以构成简单图，邻接矩阵如下：");
+			PrintadjMatrix(adjMatrix);
+
+			bool isConnected = IsConnected(adjMatrix);
+			Console.WriteLine($"该图是否连通: {(isConnected ? "是" : "否")}");
+		}
+		else
+		{
+			Console.WriteLine("该度数序列不可简单图化。");
+		}
+	}
+
+
+	//判断是否可图画
+	static bool IsGraphical(List<int> degrees, out int[,] adjMatrix)
+	{
+		int n = degrees.Count;
+
+		//初步检查是否有度数大于 n - 1
+		foreach (int d in degrees)
+		{
+			if (d > n - 1)
+			{
+				adjMatrix = null;
+				Console.WriteLine("\n该度数列不可图化");
+				return false;
+			}
+		}
+
+		//检查度数和是否为偶数
+		int degreeSum = 0;
+		foreach (int degree in degrees)
+		{
+			degreeSum += degree;
+		}
+		if (degreeSum % 2 != 0)
+		{
+			adjMatrix = null;
+			Console.WriteLine("\n该度数列不可图化");
+			return false;
+		}
+
+
+		// 初始化
+		adjMatrix = new int[n, n];
+		int[] indexMap = new int[n];
+		for (int i = 0; i < n; i++)
+		{
+			indexMap[i] = i;
+		}
+
+		while (true)
+		{
+			//进行排序
+			for (int i = 0; i < degrees.Count - 1; i++)
+			{
+				for (int j = 0; j < degrees.Count - 1 - i; j++)
+				{
+					//对节点和索引同时排序
+					if (degrees[j] < degrees[j + 1])
+					{
+						int temp = degrees[j];
+						degrees[j] = degrees[j + 1];
+						degrees[j + 1] = temp;
+
+						temp = indexMap[j];
+						indexMap[j] = indexMap[j + 1];
+						indexMap[j + 1] = temp;
+					}
+				}
+			}
+
+			//如果所有度数为0，返回 true
+			if (degrees[0] == 0)
+			{
+				return true;
+			}
+
+			//取出最大度数
+			int d1 = degrees[0];
+			degrees[0] = 0; 
+
+			if (d1 > degrees.Count - 1)
+			{
+				adjMatrix = null;
+				Console.WriteLine("\n该度数列不可图化");
+				return false;
+			}
+
+			//连边并更新度数
+			for (int i = 1; i <= d1; i++)
+			{
+				int currentIndex = indexMap[0];
+				int targetIndex = indexMap[i];
+
+				//连边
+				adjMatrix[currentIndex, targetIndex] = 1;
+                adjMatrix[targetIndex, currentIndex] = 1;
+
+                //更新目标顶点的度数
+                degrees[i]--;
+				if (degrees[i] < 0)
+				{
+					adjMatrix = null;
+					Console.WriteLine("\n该度数列不可图化");
+					return false;
+				}
+			}
+
+			//删除已处理顶点
+			degrees.RemoveAt(0);
+			for (int i = 1; i < n; i++)
+			{
+				//同时更新索引
+				indexMap[i - 1] = indexMap[i];
+			}
+		}
+	}
+
+	//打印相邻矩阵
+	static void PrintadjMatrix(int[,] adjMatrix)
+	{
+		int n = adjMatrix.GetLength(0);
+		for (int i = 0; i < n; i++)
+		{
+			for (int j = 0; j < n; j++)
+			{
+				Console.Write(adjMatrix[i, j] + " ");
+			}
+			Console.WriteLine();
+		}
+	}
+
+	//利用dfs判断是否连通
+	static bool IsConnected(int[,] adjMatrix)
+	{
+		int n = adjMatrix.GetLength(0);
+		bool[] visited = new bool[n];
+		int count = 0;
+
+		DFS(adjMatrix, visited, 0);
+
+		for (int i = 0; i < n; i++)
+		{
+			if (visited[i])
+				count++;
+		}
+		return count == n;	//如果所有点都能访问到，则这个是连通图
+	}
+
+	//dfs遍历图
+	static void DFS(int[,] adjMatrix, bool[] visited, int v)
+	{
+		//储存点是否已访问
+		visited[v] = true;
+
+		int n = adjMatrix.GetLength(0);
+		for (int i = 0; i < n; i++)
+		{
+			if (adjMatrix[v, i] == 1 && !visited[i])
+			{
+				DFS(adjMatrix, visited, i); 
+			}
+		}
+	}
+}
+            \end{lstlisting}
+        \subsection{调试分析}
+            \subsubsection{调试过程中所遇到的问题及解决方法}
+                \begin{enumerate}
+                    \item 判断可简单图化错误。原因为没有正确判断可简单图画的图最后度数列的形式。若度数列最后全为0，则可判断为可简单图化。
+                    \item 相邻矩阵构造。排序后并没有按照Havel定理连边，原因为进行排序的时候没有同时将点的编号进行排序，并且删除最大点后没有重新对节点进行修改
+                    \item 邻接矩阵和相邻矩阵。题目中一开始给出的为邻接矩阵，将其化为相邻矩阵只需在加边的时候连接两条边即可（交换行和列坐标）
+                \end{enumerate}
+
+            \subsubsection{算法的时空分析}
+                \begin{enumerate}
+                    \item 时间复杂度
+                        \begin{enumerate}
+                            \item 输入处理：$O(n)$  
+                            
+                            n为度数列长度
+                            \item 可图化判断:  $O(n)$
+                            
+                            需要遍历一次度数列求和
+                            \item 可简单图化判断(havel定理): $O(n^2)$
+                            
+                            冒泡排序两层循环
+                            \item 邻接矩阵输出: $O(n^2)$
+                            
+                            需要遍历矩阵
+                            \item 连通性判断：$O(n^2)$
+                            
+                            最坏清空下每个点都要考虑是否选择当前点
+                        \end{enumerate}
+                    \item 空间复杂度
+                        \begin{enumerate}
+                            \item 存储度数序列：$O(n)$。
+                            \item 存储邻接矩阵：$O(n^2)$。
+                            \item 存储访问标记数组：$O(n)$。
+                            \item 总体空间复杂度为$O(n^2)$。
+                        \end{enumerate}
+                \end{enumerate}
+
+    \section{实验结果}
+    通过输入不同的非负整数序列，程序能够准确判断序列是否可图化、可简单图化，并在可简单图化的情况下输出邻接矩阵和连通性判断结果。例如，输入序列(4,4,3,3,2,2)，程序输出如下：
+    
+    \includegraphics[scale = 0.8]{4.png}
+
+    度数列为7个2
+
+    \includegraphics[scale = 0.8]{5.png}
+
+    异常情况处理
+
+    \includegraphics[scale = 0.8]{6.png}
+
+
+    \includegraphics[scale = 0.8]{7.png}
+
+    \section{实验总结}
+
+    通过本次实验，加深了对图论中可图化、可简单图化、连通性等概念的理解，掌握了利用Havel定理判断可简单图化的方法以及图的邻接矩阵表示和连通性判断算法。在实验过程中，遇到了一些逻辑错误和边界情况处理的问题，通过调试和分析逐步解决了这些问题，提高了编程和调试能力。同时，也认识到了算法的时间和空间复杂度分析对于评估程序性能的重要性。在今后的学习和实践中，将继续加强对图论和算法的学习，提高解决实际问题的能力。
+\end{document}

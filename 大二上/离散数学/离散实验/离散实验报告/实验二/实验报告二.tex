@@ -1,0 +1,475 @@
+\documentclass{article} 
+
+\usepackage{ctex}[UTF8]
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage[colorlinks,linkcolor=blue]{hyperref}
+
+\begin{document}
+
+    \begin{titlepage}
+        \centering
+
+        \rule{\textwidth}{1pt}
+        \vspace{0.2\textheight}
+        
+        %标题
+
+        {\Huge 离散数学实验二 }
+
+        \vspace{0.05\textheight}
+
+        {\Large 通信网络上的线路设计问题}
+
+        \vspace{0.025\textheight}
+
+        \rule{0.83\textwidth}{0.4pt}
+
+        \vspace{0.1\textheight}
+
+        %作者
+
+        {\Large  \textsc{陈中浩}}
+
+        \vfill
+
+        {\large 日期: \today}
+        \vspace{0.1\textheight}
+
+        \rule{\textwidth}{1pt}
+
+    \end{titlepage}
+
+
+
+    \section*{实验题目}
+        通信网络上的线路设计问题
+    \section{实验目的}
+        \begin{enumerate}
+            \item 掌握无向连通图生成树的求解方法
+            \item 掌握基本回路系统和环路空间的求解方法
+            \item 掌握基本割集系统和断集空间的求解方法
+            \item 了解生成树、环路空间和断集空间的实际应用
+        \end{enumerate}
+
+    \section{实验要求}
+    在通信网络中，节点之间有网络线路传输数据包，假设两节点之间最多有一条网络线路，给定该通信网络节点之间的连接关系，求解如下问题：
+        \begin{enumerate}
+            \item 通过图结构描述上述通信网络？（如给出相邻矩阵)
+            \item 在通信网络中确保消息可以有效地从源节点传播到所有目标节点，以减少了冗余的数据转发，我们通过构建一棵生成树，沿着生成树的拓扑结构进行传输，请给出一棵生成树的相邻矩阵。
+            \item 有多少种上述实现方案？
+            \item 如何在该通信网络中，解决数据包转发和路由选择的问题？我们可以通过探测和避免环路空间，可以保证数据在网络中的正常传输，并降低数据包丢失和延迟。
+            \item 在网络安全和隐私保护中，如何识别可能容易遭到攻击或数据泄露的路径或节点？通过分析断集空间，可以采取相应的保护措施，提高网络安全性和数据隐私性。
+        \end{enumerate}
+
+
+    \section{实验内容和实验步骤}
+        \subsection{需求分析}
+            \begin{enumerate}
+                \item 输入一个图的邻接矩阵。具体为一个方阵，其中的值为1或0.
+                
+                \includegraphics[scale=1]{1.png}
+                \item 根据给定图的邻接矩阵，得到一棵生成树，并输出生成树的邻接矩阵和相邻矩阵。
+                
+                
+                \item 得到生成树的个数。输出一个非负整数。
+                \item 根据所得的生成树，计算基本回路系统，基本割集系统。具体格式为{eiejek}……注意这里是回路，所以没有逗号。环路空间需要加上空集。
+                \item 根据所得的基本回路系统，计算环路空间；根据所得的基本割集系统，计算断集空间。具体格式为{ei,ej,ek}……注意这里是集合，所以边与边有逗号。断集空间需要加上空集。
+                
+                      为了更好的观察，将各集合依据边的数量分类输出，格式如下
+
+                      \includegraphics[scale=0.6]{2.png}
+            \end{enumerate}
+        \subsection{概要设计}
+            使用Python的列表和元组来表示图的邻接矩阵、关联矩阵和生成树。
+
+            定义了一个节点类Node来表示图中的节点，包含前驱节点、节点编号和后继节点。
+
+            其中也运用了numpy库计算行列式的值，itertools库中的combinations函数用来排列组合（实现二进制枚举）
+            \begin{enumerate}
+                \item 将邻接矩阵转化为关联矩阵。即$IncidenceMatrix$函数。由于无向图相邻矩阵关于主对角线对称，于是只需要考虑上三角矩阵。找到上三角中为1的地方，构造一个边，其端点为这个‘1’的行和列
+                \item 利用矩阵展开法，得到一棵生成树。即$Tree$函数。去除关联矩阵的第一行，抽取n列得到一个子式，对其进行行列式运算。若行列式的值为0，则说明这个子式对应的边不在生成树中。若行列式的值为0，则说明这个子式对应的边在生成树中。
+                \item 利用矩阵树定理，得到生成树的数量。即$TreeNum$函数。构造一个主对角线为各顶点度数的矩阵，减去邻接矩阵，得到拉普拉斯矩阵。然后对其进行行列式运算。得到行列式的值即为生成树的数量。
+                \item 通过广度优先搜索，得到两点间通过树枝的路径。这里运用到了邻接表和队列的知识。利用队列先进先出的特性，实现广度优先，得到路径。
+                \item 得到基本回路系统。即$BasicLoopSystem$函数。遍历所有弦，对弦的两个端点进行bfs搜索得到路径，从而得到一个基本回路。但此时基本回路存储各个点，而不是边。所以需要根据回路中的点对关联矩阵进行匹配，得到边的集合。
+                \item 得到基本割集系统。即$BasicCutsetSystem$函数。遍历所有树枝，删除与其相邻的弦。若删除后，图仍然连通，则说明这个弦在基本割集中；反之，则说明这个弦不在基本割集中。
+                \item 进行环合运算，最后得到环路空间和断集空间。通过combinations函数进行二进制枚举，若每次运算中各个集合中有重复则去掉，再将各个集合并在一起。
+            \end{enumerate}
+        \subsection{详细设计}
+            \begin{lstlisting}
+import numpy as np
+import copy
+import itertools
+
+# 将邻接矩阵转化为关联矩阵
+def Incidence_matrix(l: list)  -> list:
+    ll = copy.deepcopy(l)
+    m = []
+    for i in range(len(l)):
+        for j in range(len(l)):
+            if ll[i][j] > 0:
+                for k in range(ll[i][j]):
+                    t = [0] * len(l)
+                    t[i], t[j] = 1, 1
+                    m.append(t)
+                    ll[i][j] -= 1
+                    ll[j][i] -= 1
+    return m
+
+
+# 生成树
+def tree(l: list) -> tuple:         #传入的是关联矩阵
+    x = list(itertools.combinations(range(len(l)), len(l[0]) - 1)) # 排列组合（行数-1）
+    side = []
+    for each in x:
+        matrix = [l[i][1:] for i in each]   # 拉普拉斯矩阵
+        if np.linalg.det(matrix) != 0:
+            side = each
+            break
+    adj_tree = [[0] * len(l[0]) for _ in range(len(l[0]))] # 初始化邻接矩阵
+    inc_tree = [l[i] for i in side]         # 将拉普拉斯矩阵作为树的邻接矩阵，side为生成树的树枝
+    for i in inc_tree:                      # 遍历inc_tree的每一列
+        e = [j for j in range(len(i)) if i[j] == 1]     # e是一个列表，找出该边的两个端点
+        adj_tree[e[0]][e[1]], adj_tree[e[1]][e[0]] = 1, 1       #对两个断点进行连边
+    return adj_tree, inc_tree, side
+
+
+# 利用矩阵树定理计算生成树的个数
+def tree_number(l: list) -> int:
+    m = []
+    for i in range(1, len(l)):
+        t = []
+        for j in range(1, len(l)):
+            if i == j:
+                t.append(sum(l[i]))
+            else:
+                t.append(-l[i][j])
+        m.append(t)
+    return int(round(np.linalg.det(np.array(m)), 0))
+
+
+# 定义节点类
+class Node:
+    def __init__ (self, value, pre=None):
+        self.pre = pre          # 前驱节点
+        self.value = value      # 节点的编号
+        self.succ = []          # 后继节点
+
+
+# 广度优先搜索
+def BFS_loop(adj_tree: list, start: int, end: int):
+    nodes = [Node(i) for i in range(len(adj_tree))]         # 初始化节点列表
+    visited = [False] * len(adj_tree)       # 记录该节点是否被访问过
+    visited[start] = True       # 起点记录为已访问
+    queue = [start]             # 加入起点，表示从这个节点开始进行遍历
+    # BFS搜索
+    while queue:
+        now = queue.pop(0)          # 队列中头节点出列，赋值给now
+        if now == end:
+            break               # 退出条件，当前节点是终点
+        for i in range(len(adj_tree)):
+            if adj_tree[now][i] == 1 and visited[i] == False:
+                nodes[now].succ.append(nodes[i])            # 设置相邻节点的前驱节点为now
+                queue.append(i)                             # 将相邻节点加入队列中
+                visited[i] = True                           # 相邻节点标记为已访问
+
+    # 为所有后继节点的pre赋值，方便找到父节点
+    for node in nodes:
+        for i in node.succ:
+            i.pre = node
+    path = [end]
+    # 从终点向回找，找到根节点结束
+    while nodes[end].pre:
+        end = nodes[end].pre.value
+        path.insert(0, end)
+    return path
+
+
+# 基本回路系统
+def Basic_loop_system(adj_tree: list, inc: list, side: list):
+    chord = list(set(range(len(inc))) - set(side))          # 不在邻接矩阵中的边
+    loop_point = []                                         # 储存所有回路
+    for each in chord:
+        e = [i for i in range(len(inc[0])) if inc[each][i] == 1]            # 找到弦的两个端点
+        path = BFS_loop(adj_tree, e[0], e[1])                               # 构建两端点间路径（走树枝）
+        path.append(e[0])                                                   # 加入起始点，构成回路
+        loop_point.append(path)                                             # 将回路储存
+    loop_side = []                                                          # 成员为列表的列表，用于储存所有基本回路
+    # 根据回路中的点求出对应的边
+    for each in loop_point:
+        index = 1
+        x = []
+        while index < len(each):
+            t = [0] * len(inc[0])
+            t[each[index - 1]], t[each[index]] = 1, 1                       # 边即为第index个点和第index-1个点连成的边
+            for i in range(len(inc)):
+                if inc[i] == t:                                             # 在原矩阵匹配边
+                    x.append('e' + str(i) + ' ')
+                    break
+            index += 1
+        loop_side.append(x)
+    return loop_side                                                        # 返回所有基本回路，每个基本回路为一组边
+
+
+# 判断是否连通
+def Connected(m: list) -> bool:
+    visited = [False] * len(m)
+    visited[0] = True
+    queue = [0]
+    # BFS搜索
+    while queue:
+        now = queue.pop(0)
+        for i in range(len(m)):
+            if m[now][i] == 1 and visited[i] == False:
+                queue.append(i)
+                visited[i] = True
+    return all(visited)
+
+
+# 基本割集系统
+def Basic_cutset_system(adj_tree: list, side: list, inc: list):
+    chord = list(set(range(len(inc))) - set(side))                          # 得到弦
+    cutset_side = []                                                        # 存储所有割集
+
+    for i in range(len(side)):                                              # 遍历所有树枝
+        adj_tree_copy = copy.deepcopy(adj_tree)                             # 备份，防止原数据被篡改
+
+        # 删除树枝
+        e = [_ for _ in range(len(inc[0]))  if inc[side[i]][_] == 1]        # 遍历所有树枝
+        adj_tree_copy[e[0]][e[1]], adj_tree_copy[e[1]][e[0]] = 0, 0         # 删除树枝
+        x = ['e' + str(side[i])]
+        for each in chord:
+            # 加上一条弦
+            e = [_ for _ in range(len(inc[0])) if inc[each][_] == 1]
+            adj_tree_copy[e[0]][e[1]], adj_tree_copy[e[1]][e[0]] = 1, 1
+            if Connected(adj_tree_copy):
+                # 如果连通则去除该弦，并加入割集
+                x.append('e' + str(each))
+                e = [_ for _ in range(len(inc[0])) if inc[each][_] == 1]
+                adj_tree_copy[e[0]][e[1]], adj_tree_copy[e[1]][e[0]] = 0, 0
+        cutset_side.append(x)
+    return cutset_side
+
+
+# 环路空间和断集空间
+def space(side: list):
+    rep = copy.deepcopy(side)
+    for i in range(2, len(side) + 1):
+        x = itertools.combinations(range(len(side)), i)
+        for e in x:
+            t = copy.deepcopy(side[e[0]])
+            for j in e[1:]:
+                for each in side[j]:
+                    if each in t:
+                        t.remove(each)
+                    else:
+                        t.append(each)
+            if t not in rep:
+                rep.append(t)
+    return rep
+
+
+
+
+#主函数
+
+while True:
+    print("请输入相邻矩阵：（输入‘0’退出）")
+    adj = []
+    cin = input()
+
+    if cin == "0":
+        break
+
+    while cin:
+        adj.append(list(map(int, cin.split())))
+        cin = input()
+
+    # 获取生成树的关联矩阵
+    inc = Incidence_matrix(adj)
+    adj_tree, inc_tree, side = tree(inc)
+
+    # 输出生成树的关联矩阵
+    print("生成树的关联矩阵：")
+    print("   ", end="")
+    for i in side:
+        print('e' + str(i), end=" ")
+    print()
+    for i in range(len(inc_tree[0])):
+        print("v" + str(i), end="  ")
+        for j in range(len(inc_tree)):
+            print(inc_tree[j][i], end="  ")
+        print()
+
+    # 计算生成树的个数
+    tree_num = tree_number(adj)
+    print(f"\n有 {tree_num} 种实现方案\n")
+
+    # 获取基本回路系统
+    loop_side = Basic_loop_system(adj_tree, inc, side)
+    print("基本回路系统（按边数分类）：")
+    loop_dict = {}
+    for loop in loop_side:
+        loop_len = len(loop)  # 回路中的边数
+        if loop_len not in loop_dict:
+            loop_dict[loop_len] = []
+        loop_dict[loop_len].append(''.join(loop))
+
+    for length in sorted(loop_dict.keys()):
+        print(f"边数 {length}: {{", end=" ")
+        print(", ".join(loop_dict[length]), end=" ")
+        print("}")
+
+    # 获取环路空间
+    beltway = space(loop_side)
+    print("环路空间（按边数分类）：")
+    print("没有边：{ Ø }")
+    beltway_dict = {}
+    for belt in beltway:
+        belt_len = len(belt)  # 环路空间中每个元素的边数
+        if belt_len not in beltway_dict:
+            beltway_dict[belt_len] = []
+        beltway_dict[belt_len].append(''.join(belt))
+
+    for length in sorted(beltway_dict.keys()):
+        print(f"边数 {length}: {{", end=" ")
+        print(", ".join(beltway_dict[length]), end=" ")
+        print("}")
+
+    print()
+
+    # 获取基本割集系统
+    cutset_side = Basic_cutset_system(adj_tree, side, inc)
+    print("基本割集系统（按边数分类）：")
+    cutset_dict = {}
+    for cutset in cutset_side:
+        cutset_len = len(cutset)  # 割集中的边数
+        if cutset_len not in cutset_dict:
+            cutset_dict[cutset_len] = []
+        cutset_dict[cutset_len].append("{ " + ','.join(cutset) + " }")
+
+    for length in sorted(cutset_dict.keys()):
+        print(f"边数 {length}: {{", end=" ")
+        print(", ".join(cutset_dict[length]), end=" ")
+        print("}")
+
+    # 获取断集空间
+    breakset = space(cutset_side)
+    print("断集空间（按边数分类）：")
+    print("边数 0: { Ø }")
+    breakset_dict = {}
+    for breakset_item in breakset:
+        breakset_len = len(breakset_item)  # 断集空间中每个元素的边数
+        if breakset_len not in breakset_dict:
+            breakset_dict[breakset_len] = []
+        breakset_dict[breakset_len].append("{ " + ','.join(breakset_item) + " }")
+
+    for length in sorted(breakset_dict.keys()):
+        print(f"边数 {length}: {{", end=" ")
+        print(", ".join(breakset_dict[length]), end=" ")
+        print("}")
+
+    print()
+
+
+
+            \end{lstlisting}
+        \subsection{调试分析}
+            
+            \subsubsection{调试过程中所遇到的问题及解决方法}
+                \begin{enumerate}
+                    \item 输出环路空间和断集空间不全
+
+                    原因：集合对称差运算，考虑重复减去了集合。
+
+
+                \end{enumerate}
+            \subsubsection{算法的时空分析}
+                \begin{enumerate}
+                    \item IncidenceMatrix函数
+                        \begin{enumerate}
+                            \item 时间复杂度：$O(n^3)$
+                            
+                            函数中包含三层嵌套，第一二层均为点数n，第三层若边均在最后一点则为n。
+                            \item 空间复杂度：$O(n^2)$
+                            
+                            用于储存生成的关联矩阵
+                        \end{enumerate}
+                    \item Tree函数
+                        \begin{enumerate}
+                            \item 时间复杂度：$O(n^4)$
+
+                            函数中包含两层嵌套，第一层使用combination函数排列组合，第二层使用det函数计算行列式，时间复杂度为$O(n^3)$。
+                            \item 空间复杂度：$O(1)$
+
+                            函数中只使用了常数级别的空间。
+                        \end{enumerate}
+                    \item TreeNum函数
+                        \begin{enumerate}
+                            \item 时间复杂度：$O(n^3)$
+
+                            主要包含了numpy的det函数，时间复杂度为$O(n^3)$。
+                            \item 空间复杂度：$O(n^2)$
+                            
+                            储存生成的关联矩阵
+                        \end{enumerate}
+                    \item BFS函数
+                        \begin{enumerate}
+                            \item 时间复杂度：$O(n^2)$
+
+                            主要包含了两层嵌套循环
+                            \item 空间复杂度：$O(n)$
+
+                            储存节点和队列
+                        \end{enumerate}
+                    \item BasicLoopSystem函数
+                        \begin{enumerate}
+                            \item 时间复杂度：$O(n^3)$
+
+                            有两层循环，外层遍历弦，内层调用了BFS函数。
+                            \item 空间复杂度：$O(n^2)$
+
+                            储存回路点和回路边
+                        \end{enumerate}
+                    \item BasicCutsetSystem函数
+                        \begin{enumerate}
+                            \item 时间复杂度：$O(n^3)$
+
+                            有两层循环，外层遍历树枝，内层调用了BFS函数判断图是否连通。
+                            \item 空间复杂度：$O(n^2)$
+
+                            储存割集边
+                        \end{enumerate}
+                    \item Space函数
+                        \begin{enumerate}
+                            \item 时间复杂度：$O(2^{n*m})$
+
+                            n 为回路的数量，m 为回路平均长度。由于使用了组合生成函数，会生成指数级的组合情况。
+                            \item 空间复杂度：$O(2^{n*m})$
+
+                            存储生成的空间
+                        \end{enumerate}
+                \end{enumerate}
+
+    \section{实验结果}
+        \includegraphics[scale = 0.6]{3.png}
+
+
+        \includegraphics[scale = 0.6]{4.png}
+    \section{实验总结}
+        \subsection{实验成果}
+            1. 成功实现了通过图结构描述通信网络，并求解生成树、基本回路系统、基本割集系统、环路空间和断集空间等相关问题。
+
+            2. 编写了完整的Python代码，实现了上述功能，并通过了测试用例的验证。
+        \subsection{实验收获}
+            1. 深入理解了图论中的生成树、基本回路系统、基本割集系统、环路空间和断集空间等概念，以及它们在通信网络中的应用。
+
+            2. 掌握了Python语言的列表、元组、类、循环、条件判断、函数等基本语法和数据结构。
+
+            3. 进一步掌握了广度优先搜索的实现，以及在图的遍历中的使用。
+
+            3. 学习了numpy库的使用，包括行列式的计算、矩阵的操作等。
+
+            4. 提高了算法设计和分析的能力，包括时间复杂度和空间复杂度的分析。
+                
+\end{document}
