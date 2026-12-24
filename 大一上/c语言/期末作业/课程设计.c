@@ -1,0 +1,260 @@
+#include<stdio.h>	
+#include<string.h>
+#include<ctype.h>
+
+#define MAX_FILE 10
+#define MAX_FILE_NAME 25
+#define MAX_PARA 50
+#define MAX_WORD_LEN 50
+
+void model()
+{
+    printf("*****功能选择区*****\n");
+	printf("1.寻找单词位置\t  2.查找某段的单词数\t3.查找单词词频\t  4.替换单词\t  0.退出\n");
+    printf("请选择你想要的功能："); 
+}
+
+void search(int choice)
+{
+	FILE *fp;
+    char word[MAX_WORD_LEN]={0},temp[MAX_WORD_LEN],ch[MAX_WORD_LEN]={0}; // 储存查找单词  
+   	char filename[MAX_FILE_NAME];
+	while(1)
+	{
+		int i,file_count=1,flag=0;
+		int word_count=0,word_index=0,para=1; 	// 记录段落数和单词在该段的位置
+		printf("请输入你想查找的单词(输入0退出该功能)：");
+	    scanf("%s", word);
+	    if(strcmp(word,"0")==0) {
+	    	printf("\n");
+	    	break;
+		}
+	    strcpy(temp,word);
+	    word[0]=tolower(word[0]);    //转换为小写
+	    char c;
+	    while(1)
+	    {
+			sprintf(filename,"file(%d).txt",file_count);	//更改文件名 
+			if((fp=fopen(filename, "r"))==NULL) break;
+	    	while((c=fgetc(fp))!= EOF)
+	    	{
+		        if(isalnum(c)) // 如果是字母或者数字 
+		        {
+		            i=0;
+		            ch[i]=tolower(c); // 将首字母转换为小写形式
+		            i++;
+		            flag=0;
+		            while(isalnum(c=fgetc(fp))||c=='\''||c=='-') // 读取单词
+		            {
+		                ch[i]=c; 
+		                i++;
+		            }
+		            ch[i] = '\0';
+		            word_count++;
+		            if (strcmp(word, ch) == 0)
+		            {
+		            	if(choice==1)
+		               		printf("第%d文件的第%d段第%d个字\t\t",file_count,para,word_count);
+		               	word_index++;
+		            }
+		        }
+		        if (c == '\n'&&flag==0) // 如果是换行符
+		        {
+		        	flag=1;
+		            para++;
+		            word_count = 0;
+		        }
+	    	}
+	    	file_count++;
+	    	fclose(fp);
+	    	word_count=0;
+	    	para=1;
+		}
+		if(choice==1&&word_index!=0) printf("\n\n");
+		if(word_index==0)
+		{
+			printf("该单词在文件中没有出现\n\n");
+			continue;
+		}
+	    if(choice==3) printf("%s的词频为%d\n\n",temp,word_index);
+	} 
+}
+
+void count_word_in_para(int a[][MAX_PARA+1])
+{
+	int file,para;
+	while(1)
+	{
+		while(1)
+		{
+			printf("请输入你需要访问的文章(输入0退出该功能)：");
+			if(scanf("%d",&file) != 1) 
+			{
+				printf("输入错误，请重新输入：");
+				fflush(stdin); // 清空输入缓冲区
+				continue;
+			}
+			if(file==0) {
+				printf("\n");
+				return;	
+			}
+			printf("请输入你要查询哪个段落的字数（输入0查询总字数）：");
+			if(scanf("%d",&para) != 1) 
+			{
+				printf("输入错误，请重新输入：");
+				fflush(stdin); // 清空输入缓冲区
+				continue;
+			}
+			if(file < 0 || file > MAX_FILE || para < 0 || para > MAX_PARA) 
+				printf("输入错误，请重新输入\n");
+			else if(a[file][para]==0)
+				printf("输入错误或此文件不存在，请重新输入或退出\n\n");
+			else break;
+		}
+		if(para==0)
+			printf("第%d文件的字数总数为%d\n\n",file,a[file][0]); 
+		else 
+			printf("第%d个文件第%d段的字数为%d\n\n",file,para,a[file][para]);     
+	}
+}
+
+void replace() {
+    FILE *fp, *fp1;
+    char oldwords[MAX_WORD_LEN] = {0}, newwords[MAX_WORD_LEN], ch[MAX_WORD_LEN];
+    char filename[MAX_FILE_NAME];
+    char file_count[MAX_FILE_NAME]; // 修改为字符串类型
+    char c;
+    int i;
+    int flag=0;  //判断是否有替换
+
+    printf("请输入你想修改的文章编号：");
+    scanf("%s", file_count); // 读取文件编号字符串
+
+    printf("请输入旧单词:");
+    scanf("%s", oldwords);
+    printf("请输入新单词:");
+    scanf("%s", newwords);
+
+    sprintf(filename, "file%s.txt", file_count);  // 更改文件名
+    fp = fopen(filename, "r");
+    if (fp == NULL) {
+        printf("无法打开文件\n\n");
+        return;
+    }
+
+    fp1 = fopen("temp.txt", "w");
+    if (fp1 == NULL) 
+    {
+        printf("无法创建临时文件\n\n");
+        fclose(fp);
+        return;
+    }
+
+    while ((c = fgetc(fp)) != EOF) 
+    {
+        if (isalnum(c))
+        {
+            i = 0;
+            while (isalnum(c) || c == '\'' || c == '-') 
+            {
+                ch[i] = c;
+                i++;
+                c = fgetc(fp);
+            }
+            ch[i] = '\0';
+            if (strcmp(oldwords, ch) == 0) 
+            {
+                fputs(newwords, fp1);
+                fputc(' ',fp1);
+                flag=1;
+            }
+            else 
+            {
+                fputs(ch, fp1);
+                fputc(' ',fp1);
+            }
+        } 
+        else
+            fputc(c, fp1);
+    }
+
+    fclose(fp);
+    fclose(fp1);
+	if(flag==1){
+		printf("修改成功！\n\n");	
+	}
+	else{
+		printf("文章中没有此单词！\n\n");
+	}
+    remove(filename);  // 删除原文件
+    rename("temp.txt", filename);  // 重命名临时文件为原文件名
+}
+
+void process(int para[][MAX_PARA+1])
+{    
+	char ch; 
+    int word_count=0,para_num = 1,sum = 0,flag=0; // word_count 统计字数,flag用于表示是否处理过换行符
+    FILE *fp;
+    int i=1;		//记录文件数 
+	while(1)
+	{
+		char filename[MAX_FILE_NAME];
+		sprintf(filename,"file%d.txt",i);
+		if ((fp = fopen(filename, "r")) == NULL) break;
+		while ((ch = fgetc(fp)) != EOF)
+    	{
+	        if (isalnum(ch))		//如果是字母或者数字 
+	        {
+	        	flag=0;
+	            while ((ch = fgetc(fp)) =='\'' ||isalnum(ch)||ch=='.'||ch=='-');
+	            word_count++;
+	        }
+	        if (ch == '\n'&&flag==0)
+	        {
+	        	flag=1;
+	            para[i][para_num] = word_count - sum;
+	            sum = word_count;
+	            para_num++;
+	        }
+    	}
+	    para[i][para_num]=word_count-sum;		//处理最后一段 
+	    para[i][0]=word_count;		//0代表总数 
+	    word_count=sum=0;			//方便下一次记录 
+	    para_num=1;
+	    i++;
+	    fclose(fp);
+	}
+}
+
+int main()
+{
+	int choice;
+	int para[MAX_FILE+1][MAX_PARA+1] = {0};
+    char ch;
+	process(para);
+	int flag=0;
+ 	while(1)
+ 	{
+ 		if(flag==0){
+	 		printf("提醒：最多支持%d个文章，每个文章最多%d个段落\n\n",MAX_FILE,MAX_WORD_LEN);
+	 		flag=1;
+		 }
+	 	model();
+	    scanf("%d",&choice);
+	 	while(choice>4||choice<0)
+	 	{
+	 		printf("输入错误，请重新输入：");
+	 		while(getchar()!='\n');
+	 		scanf("%d",&choice);
+		}
+		switch(choice)
+   		{
+	    	case 1:search(1);break;
+	    	case 2:count_word_in_para(para);break;
+	    	case 3:search(3);break;
+	    	case 4:replace(); break;
+	    	case 0:	return 1;
+		}
+    }
+    return 0;
+}

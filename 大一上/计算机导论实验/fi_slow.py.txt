@@ -1,0 +1,21 @@
+import time
+
+def fibonacci(n):
+    if n <= 1:
+        return n
+    else:
+        return fibonacci(n-1) + fibonacci(n-2)
+
+def main():
+    start = time.time()
+
+    print("斐波那契数列前五十项：")
+    for i in range(50):
+        print(fibonacci(i))
+
+    end = time.time()
+    elapsed = end - start
+    print("程序运行时间：", elapsed, "秒")
+
+if __name__ == "__main__":
+    main()
