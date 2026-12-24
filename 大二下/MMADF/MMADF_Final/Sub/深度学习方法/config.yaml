@@ -1,0 +1,73 @@
+data:
+  train_dir: "../casia2"  
+  val_dir: "../casia1"    
+  img_size: 448  
+
+model:
+  backbone_name: "timm/vit_base_patch16_dinov3.lvd1689m"
+  freeze_backbone: true
+  
+  use_texture: false       
+  use_dct: true            
+  use_multiscale_edge: false  
+  use_cbp: false          
+
+training:
+  batch_size: 8
+  num_epochs: 150
+  learning_rate: 5e-5  
+  weight_decay: 4e-4
+  early_stopping_patience: 10
+  min_lr: 1e-7 
+  
+
+  optimizer: "adamw" 
+  
+  warmup_epochs: 5
+  min_lr: 1e-6
+  
+  metric_interval: 2  
+
+loss:
+  adaptive: false             
+  use_adaptive_focal: true
+  use_hausdorff: false
+  two_stage: true         
+
+
+output:
+  checkpoint_dir: "./checkpoints"
+  log_dir: "./logs"
+  result_dir: "./results"
+
+
+ablation:
+  baseline:
+    use_texture: false
+    use_dct: false
+    use_multiscale_edge: false
+    use_cbp: false
+  
+  add_texture:
+    use_texture: true
+    use_dct: false
+    use_multiscale_edge: false
+    use_cbp: false
+  
+  add_dct:
+    use_texture: true
+    use_dct: true
+    use_multiscale_edge: false
+    use_cbp: false
+  
+  add_edge:
+    use_texture: true
+    use_dct: true
+    use_multiscale_edge: true
+    use_cbp: false
+  
+  full:
+    use_texture: true
+    use_dct: true
+    use_multiscale_edge: true
+    use_cbp: true

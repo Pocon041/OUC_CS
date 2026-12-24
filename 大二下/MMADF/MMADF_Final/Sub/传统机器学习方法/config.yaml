@@ -1,0 +1,29 @@
+data:
+  train_dir: 'd:/MMADF_Final/casia2'
+  val_dir: 'd:/MMADF_Final/casia1'
+  patch_size: 64  
+  stride: 32  
+  balance_ratio: 1.5 
+  max_train_images: 500 
+  max_val_images: 100 
+
+features:
+  use_rgb: true
+  use_freq: true 
+  use_texture: true 
+  use_noise: true 
+  use_edge: true 
+  total_dim: 325  
+
+model:
+  type: 'rf'  
+  # 模型参数已在classifier.py中硬编码
+
+training:
+  output_dir: 'ml_output'  
+  save_best_only: true 
+
+analysis:
+  feature_importance: true 
+  plot_metrics: true 
+  confusion_matrix: true 
