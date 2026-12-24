@@ -1,0 +1,442 @@
+//DFS
+
+bool visited[MAX_VEXNUM] = false;
+
+void DFSTraverse(Graph* g){
+	for(int i=0; i<g.vexNum; i++){
+		visited[i] = false;
+	}
+	for(int v=0; v<g.vexNum; v++){
+		if(!visited[v])	DFS(G，v);
+	}
+}
+
+void DFS(Graph* g, int v){
+	visited[v] = true;
+	visit(v);
+	for(w = FirstAdjVex(G,v); w！=0; w = NextAdjVex(G,v,w) ){
+		if(!visited[w])	DFS(g,w);
+	}
+	
+}
+
+
+
+
+
+
+//BFS
+
+void BFSTraverse(Graph* g){
+	// 初始化队列和visited数组
+	InitQueue(Q);
+	for(int i=0; i<g.vexNum; i++){
+		visited[i] = false;
+	}
+	
+	
+	for(int v=0 ;v<g.vexNum; v++){
+		if(!visited[v]){
+			// 当前层次入列
+			visited[v] = true;
+			Visit(v);
+			Enqueue(Q,v);
+			
+			// 当前层次出列 并找到下一层次的结点并入列
+			if(!IsEmpty(Q)){
+				Dequeue(Q,w);
+				for(u=FirstAdjVex(G,w);u>=0;u=NextAdjVex(G,w,u)){
+					if(!visited[u]){
+						visited[u] = true;
+						Visit(u);
+						Enqueue(Q,u);
+					}
+				}
+			}
+		}
+	}
+}
+
+
+//DFS
+
+void DFSTraverse(Graph* G){
+	for(int i=0; i<G.vexNum; i++){
+		visited[i] = false;
+	}
+	for(int i=0; i<G.vexNum; i++){
+		if(!visited[i])	DFS(G，v)；
+	}
+}
+
+void DFS(Graph* G, int v){
+	visited[v] = true;
+	for(w=FirstAdjVex(G,v); w!=0; w=NextAdjVex(G,v,w)){
+		if(!visited[v]){
+			DFS(G,w)
+		}
+	}
+}
+
+//BFS
+void DFS(Graph* G, int v){
+	InitQueue(Q);
+	for(int i=0; i<G.vexNum; i++){
+		visited[i] = false;
+	}
+	
+	for(int v=0; v<G.vexNum; v++){
+		if(!visited[v]){
+			visited[v] = true;
+			Enqueue(Q,v);
+		}
+		
+		while(!IsEmpty(Q)){
+			Dequeue(Q,u);
+			for(w=FirstAdjVex(G,u); w>=0; w=NextAdjVex(G,u,w)){
+				if(!visited[w]){
+					visited[w] = true;
+					Enqueue(Q,w);
+				}
+			}
+		}
+	}
+}
+
+
+//BFS
+void BFS(Graph* G){
+	InitQueue(Q);
+	for(int i=0;i<v;i++){
+		visited[i] = false;
+	}
+	for(int v=0;v<G.vexnum;v++){
+		if(!visited[v]){
+			Enqueue(Q,v);
+			visited[v] = true;
+		}
+		while(!IsEmpty(Q)){
+			Dequeue(Q,w){
+				for(u=FirstAdjVex(G,w); u>=0; u=NextAdjVex(G,w,u)){
+					if(!visited[u]){
+						visited[u] = true;
+						Enqueue[Q,u]
+					}
+				}
+			}
+		}
+	}
+}
+
+
+//PRIM
+typedef struct{
+	VertexType adjVex;
+	VRType lowcost;
+}closedge[MAX_VEX_NUM];
+
+
+void PRIM(Graph* G, int v){
+	k = Locate(G,v);
+	for(int i=0 ;i<G.vexNum; i++){
+		closedge[i] = {u, G.arcs[k][i].adj};
+	}
+	closedge[k].lowcost = 0;
+	
+	for(int i=1; i<G.vexNum; i++){
+		k = mininum(closedge);
+		//k = Locate(G,u);
+		closedge[k].lowcost = 0;	// 新节点加入树中
+		for(int j=0; j<G.vexNum; j++){
+			if(G.arcs[k][j].adj < closedge[j].lowcost){
+				//closedge[k].lowcost = G.arcs[k][j].lowcost;
+				//closedge[k].adjVex = k;
+				closedge[j] = {k, G.arcs[k][j].adj}
+			}
+		
+	}
+}
+
+
+
+
+// Dijstra
+void Dijstra(Graph* G, int v0, PathMatrix &P, shortpathtable &D){
+	for(int v=0; v<G.vexNum; v++){
+		final[v] = false;
+		D[v] = G.arcs[v0][v].adj;
+		for(int w=0; w<G.vexnum; w++){
+			P[v][w] = false;
+		}
+		if(D[v]<INFINITY){
+			P[v0][v] = true;
+			P[v][v] = true;
+		}
+	}
+	final[v0] = true;
+	D[v0] = 0;
+	
+	for(int i=1; i<G.vexNum; v++){
+		min = INFINITY;
+		for(int w=0; w<G,vexnum; w++){
+			if(!final[w] && D[w]< min){
+				v = w;
+				//min = G.arcs[i][w].adj
+				min = D[w0];
+			}
+		}
+		final[v] = true;
+		
+		for(int w=0; w<G.vexNum; w++){
+			if(！final[w] && (min+G.arcs[v][w]<D[w])){
+				D[w] = min+G.arcs[v][w];
+				P[w] = P[v];
+				P[w][w] = true;
+			}
+		}
+	}
+}
+
+
+//DIJ
+void Dijstra(Graph* G, int v0; shortestPath &P, Distance &D){
+	for(int v=0; v<G.vexNum; v++){
+		final[v] = false;
+		D[v] = G.arcs[v0][v].adj;
+		for(int w =0; w<G.vexNum; w++){
+			P[v][w] = false;
+		}
+		if(D[v]<INFINITY){
+			P[v0][v] = true;
+			P[v][v] = true;
+		}
+	}
+	final[v0] = true;
+	D[v0] = 0;
+	
+	for(int v=1; v<vexNum; v++){
+		min = INFINITY;
+		for(int w=0; w<vexNum; w++){
+			if(!final[w] && D[w]<min){
+				min = D[w];
+				v = w;
+			}
+		}
+		final[v] = true;
+		for(int w=0; w<vexNum; w++){
+			if(!final[w] && (min+G.arcs[v][w].adj<D[w])){
+				D[w] = min+G.arcs[v][w].adj;
+				P[w] = P[v];
+				P[w][w] = true;
+			}
+		}
+	}
+}
+
+void DIJ(Graph* G,int v0,shortestPath &P, Distance &D){
+	for(int v=0;v<G.vexnum;v++){
+		final[i] = false;
+		D[v] = G.arcs[v0][v].adj;
+	}
+	if(D[v]<INFINITY){
+		P[v][v] = true;
+		P[v0][v] = true;
+	}
+	final[v0] = true;
+	D[v0] = 0;
+	
+	for(int i=1;i<G.vexnum;i++){
+		min = INFINITY;
+		for(int w=0; w<G.vexnum; w++){
+			if(!final[w] && D[w]<min){
+				v = w;
+				min = D[w]
+			}
+		}
+		final[v] = true;
+		for(int w=0;w<G.vexnum;w++){
+			if(!final[w] && min+G.arcs[v][w] <D[w]){
+				D[w] = min+G.arcs[v][w]
+				P[w] = P[v];
+				P[w][w] = true;
+			}
+		}
+	}
+}
+
+
+void DIJ(Graph* G, int v0, shortpathtable &P, Distance &D){
+	for(int v=0; v<G.vexnuml v++){
+		final[v] = false;
+		D[v] = G.arcs[v0][v].arcs
+		for(int w=0; w<G.vexnum; w++){
+			P[v][w] = false;
+		}
+		if(D[v]<INFINITY){
+			P[v0][v] = true;
+			P[v][v] = true;
+		}
+	}
+	final[v0] = true;
+	D[v0] = 0;
+	
+	for(int i=1; i<G.vexnum; i++){
+		min = INFINITY;
+		for(int w=0; w<G.vexnum; w++){
+			if(!final[w] && D[w]<min){
+				min =  D[w];
+				v = w;
+			}
+		}
+		final[v] = true;
+		for(int w=0; w<G.vexnum; w++){
+			if(!final[w] && G.arcs[v][w]+min < D[w]){
+				D[w] = G.arcs[v][w]+min;
+				p[w] = p[v];
+				p[w][w] = true;
+			}
+		}
+	}
+}
+
+void DIJ(Graph* G, int v0, shortestPath &P, Distance &D){
+	for(int i=0; i<G.vexnum; i++){
+		final[i] = false;
+		D[i] = G.arcs[v0][i].adj;
+		for(int j=0; j<G,vexnum ;j++){
+			P[i][j] = false;
+		}
+		if(D[j]!=INFINITY){
+			P[i][j] = true;
+			P[j][j] = true;
+		}
+	}
+	final[v0] = true;
+	D[v0] = 0;
+	
+	for(int i=1;i<G.vexnum;i++){
+		min = INFINITY;
+		for(int w=0; w<G.vexnum; w++){
+			if(!final[w] && D[w]<min){
+				min = D[w];
+				v = w;
+			}
+		}
+		final[v] = true;
+		for(int w=0; w<G.vexnum; w++){
+			if(!final[w] && min+G.arcs[v][w].adj<D[w]){
+				D[w] =  min+G.arcs[v][w].adj;
+				P[w] = P[v];
+				P[w][w] = true;
+			}
+		}
+	}
+}
+
+
+
+//PRIM
+void PRIM(Graph* G, int v){
+	k = Locate(G,v);
+	for(int i=0 ;i<G.vexNum; i++){
+		if(i!=k)
+			closedge[i] = {v, G.arcs[k][i].adj};
+	}
+	closedge[k].lowcost = 0;
+	
+	for(int i=1; i<G.vexNum; i++){
+		k = mininum(closedge);
+		closedge[k].lowcost = 0;
+		for(int j=0; j<G.vexNum; j++){
+			if(G.arcs[k][j].adj < closedge[j].lowcost){
+				closedge[j] = {k, G.arcs[k][j].adj};
+			}
+		}
+	}
+}
+
+
+void PRIM(Graph* G,int v){
+	k = Locate(v)
+	for(int i=0;i<G.vexnum;i++){
+		if(i!=k)
+			closedge[i] = {v,G.arcs[k][i].adj};
+	}
+	closedge[k].lowcost = 0;
+	
+	for(int i=1;i<G.vexnum;i++){
+		k = mininum(closedge);
+		for(int j=0;j<G.vexnum;j++){
+			if(G.arcs[k][j].adj<closedge[j].lowcost)
+				closedge[j] = {k,G.arcs[k][j].adj};
+		}
+	}
+}
+
+void PRIM(Graph* G, int v){
+	k = Locate(G,v);
+	for(int i=0; i<G.vexNum; i++){
+		if(i!=k) 
+			closedge[i] = {v,G.arcs[k][i].adj};
+	}
+	closedge[k].lowcost = 0;
+	for(int i=1 ;i<G.vexNum; i++){
+		k = mininum(closedge);
+		for(int j=0 ;j<G.vexNum; j++){
+			if(G.arcs[k][j]<closedge[j].lowcost)
+				closedge[j] = {k, G.arcs[k][j].adj}
+		}
+		
+	}
+	
+}
+
+
+void prim(Graph* G, int v){
+	k = Locate(G,v);
+	for(int i=0;i<G.vexnum;i++){
+		if(i!=k)
+		closedge[i] = {k,G.arcs[k][i].arcs.adj};
+	}
+	closedge[k].lowcost = 0;
+	
+	for(int i=1;i<G.vexnum;i++){
+		k = mininum(closedge);
+		for(int j=0;j<G.vexnum;j++){
+			if(G.arcs[k][j].adj < closedge[j].lowcost){
+				closedge[j] = {k,G.arcs[k][j].adj};
+			}
+		}
+	}
+	
+}
+
+
+
+void PRIM(Graph* G, int v){
+	k = Locate(G,v);
+	for(int j=0;j<G.vexnum;j++){
+		if (k!=j)
+			closedge[j] = {k,G.arcs[k][j].arcs};
+	}
+	closedge[k].lowcost = 0;
+	
+	for(int i=1; i<G.vexnum; i++){
+		k = mininum(closedge);
+		for(int j=0; j<G.vexnum; j++){
+			if(G.arcs[k][j].adj < closedge[j].lowcost){
+				closedge[j] = {k,G.arcs[k][j].adj};
+			}
+		}
+		
+	}
+	
+}
+
+
+
+
+
+
+
+
