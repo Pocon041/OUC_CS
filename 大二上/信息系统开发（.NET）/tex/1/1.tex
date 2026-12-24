@@ -1,0 +1,27 @@
+\documentclass[a4paper]{article}
+
+\usepackage[UTF8]{ctex}
+\usepackage{tikz}
+\usepackage{caption} 
+\captionsetup{font={scriptsize}}
+
+
+\begin{document}
+
+\title{title}
+\author{author}
+\date{\today}
+
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[opacity=0.3,inner sep=0pt] at (current page.center)
+   {\includegraphics[width=\paperwidth,height=\paperheight]{back.png}};
+\end{tikzpicture}
+\fontsize{66}{2}\selectfont
+\leftline{作业4}
+
+    
+
+
+
+\end{document}

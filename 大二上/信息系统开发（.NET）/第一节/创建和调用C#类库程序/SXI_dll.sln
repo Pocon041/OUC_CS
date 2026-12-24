@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SXI_dll", "SXI_dll\SXI_dll.csproj", "{2EBB1FD1-115F-4A91-9248-DB33150C278E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HELLO", "HELLO\HELLO.csproj", "{0F620F9A-9E4B-4E96-A79A-F4DBBA0F36DE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2EBB1FD1-115F-4A91-9248-DB33150C278E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2EBB1FD1-115F-4A91-9248-DB33150C278E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2EBB1FD1-115F-4A91-9248-DB33150C278E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2EBB1FD1-115F-4A91-9248-DB33150C278E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F620F9A-9E4B-4E96-A79A-F4DBBA0F36DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F620F9A-9E4B-4E96-A79A-F4DBBA0F36DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F620F9A-9E4B-4E96-A79A-F4DBBA0F36DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F620F9A-9E4B-4E96-A79A-F4DBBA0F36DE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {99A5551C-7635-4FAC-9081-A91172F25B02}
+	EndGlobalSection
+EndGlobal

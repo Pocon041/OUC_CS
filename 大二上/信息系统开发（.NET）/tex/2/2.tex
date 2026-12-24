@@ -1,0 +1,212 @@
+\documentclass{article} 
+
+\usepackage{ctex}[UTF8]
+\usepackage{graphicx}
+
+\usepackage[colorlinks,linkcolor=blue]{hyperref}
+
+\begin{document}
+
+    \begin{titlepage}
+        \centering
+
+        \rule{\textwidth}{1pt}
+        \vspace{0.2\textheight}
+        
+        %标题
+
+        {\Huge 信息系统开发(.NET)  }
+
+        \vspace{0.05\textheight}
+
+        {\Large 第五章第六章作业}
+
+        \vspace{0.025\textheight}
+
+        \rule{0.83\textwidth}{0.4pt}
+
+        \vspace{0.1\textheight}
+
+        %作者
+
+        {\Large  \textsc{陈中浩}}
+
+        \vfill
+
+        {\large 日期: \today}
+        \vspace{0.1\textheight}
+
+        \rule{\textwidth}{1pt}
+
+    \end{titlepage}
+
+
+
+\tableofcontents
+\newpage
+
+\section{RadioButton}
+    \subsection{介绍}
+    单选按钮，当与其他单选按钮成对出现时，允许用户从一组选项中选择单个选项。也就是说，当同一个容器中（Form、Panel、GroupBox、PictureBox等）存在两个以上的单选按钮时，只能有一个被选中。但不在同一个容器中的几组单选按钮彼此不关联，是可以有多个被选中的。
+    \subsection{属性}
+    Checked属性：最重要的属性之一，该属性是一个布尔类型的值，如果被选中，Checked的值为true，否则为false。常用于判断选项是否被选中。
+    \subsection{事件}
+    主要用到的事件只有一个，那就是CheckedChanged事件。该事件在”Checked”属性发生改变时发生。
+
+    
+
+\section{CheckBox}
+    \subsection{介绍}
+    复选框是一个可以选择的控件，它可以被选中或不被选中。复选框的状态由Checked属性决定。
+    复选框控件类似于单选按钮控件，其中的每个选项用于指示用户所做的选择。 它们不同之处在于，一次只能选择一个组中的一个单选按钮。 但是，还用复选框控件，可以选择任意数量的复选框。
+
+    可以使用简单的数据绑定将复选框连接到数据库中的元素。 可以使用 GroupBox 控件对多个复选框进行分组。 这对于视觉外观和用户界面设计也很有用，因为分组控件可以在窗体设计器上一起移动。
+    \subsection{属性}
+    CheckBox 控件具有两个重要属性：Checked 和 CheckState。 Checked 属性返回 true 或 false。 CheckState 属性返回 Checked 或 Unchecked；或者，如果 ThreeState 属性设置为 true，则 CheckState 也可能返回 Indeterminate。 处于不确定状态时，复选框灰显，指示选项不可用。
+    \subsection{事件}
+    主要用到的事件只有一个，那就是CheckedChanged事件。该事件在”Checked”属性发生改变时发生。
+
+
+    
+\section{Tabcontrol}
+    \subsection{介绍}
+    TabControl控件是一个容器控件，它可以包含多个TabPage控件。TabPage控件是TabControl控件的子控件，它可以包含其他控件，如Button、Label等。TabControl控件可以实现多页显示的效果，用户可以通过TabControl控件的选项卡来切换不同的TabPage控件。
+    \subsection{属性}
+    TabControl 最重要的属性是 TabPages，其中包含各个选项卡。 每个选项卡都是 TabPage 对象。 单击选项卡时，它将引发该 TabPage 对象的 Click 事件。
+    TabControl控件还具有以下几个重要属性：
+    \begin{itemize}
+        \item SelectedIndex：表示当前选中的TabPage控件的索引。
+        \item SelectedTab：表示当前选中的TabPage控件。
+        \item TabStop：表示TabControl控件是否可以接受Tab键的焦点。
+        \item TabWidth：表示TabControl控件中选项卡的宽度。
+        \item TabHeight：表示TabControl控件中选项卡的高度。
+        \item TabAlignment：表示TabControl控件中选项卡的对齐方式。
+    \end{itemize}
+    \subsection{事件}
+    TabControl控件具有以下几个重要事件：
+    \begin{itemize}
+        \item SelectedIndexChanged：表示当前选中的TabPage控件的索引发生改变时触发的事件。
+        \item SelectedTabChanged：表示当前选中的TabPage控件发生改变时触发的事件。
+        \item TabIndexChanged：表示TabControl控件中选项卡的索引发生改变时触发的事件。
+        \item TabPageAdded：表示TabControl控件中添加了一个新的TabPage控件时触发的事件。
+        \item TabPageRemoved：表示TabControl控件中删除了一个TabPage控件时触发的事件。
+        \item TabPageSelected：表示TabControl控件中选中了一个TabPage控件时触发的事件。
+        \item TabPageUnselected：表示TabControl控件中取消选中了一个TabPage控件时触发的事件。
+        \item TabStopChanged：表示TabControl控件是否可以接受Tab键的焦点发生改变时触发的事件。
+    \end{itemize}
+    \subsection{更改TabControl的外观}
+    \begin{itemize}
+        \item 在选项卡的标签部分显示图标
+            \begin{itemize}
+                \item 向窗体添加一个ImageList控件
+                \item 将图像添加到图像列表
+                \item 将 TabControl 的 ImageList 属性设置为 ImageList 控件。
+                \item 将 TabPage 的 ImageIndex 属性设置为列表中相应图像的索引。
+            \end{itemize}
+        
+        \item 创建多个选项卡行
+            \begin{itemize}
+                \item 添加所需的选项卡页数
+                \item 将 TabControl 的 Multiline 属性设置为 true。
+                \item 如果选项卡尚未显示在多行中，请将 TabControl 的 Width 属性设置为比所有选项卡都窄。
+            \end{itemize}
+
+        \item 在控件一侧排列选项卡
+            \begin{itemize}
+                \item 将 TabControl 的 Alignment 属性设置为 Left 或 Right。
+            \end{itemize}
+
+        \item 将选项卡显示为按钮
+            \begin{itemize}
+                \item 将 将 TabControl 的 Appearance 属性设置为 Buttons 或 FlatButtons。
+            \end{itemize}
+    \end{itemize}
+
+\section{ListBox}
+    \subsection{介绍}
+    ListBox控件是一个列表框控件，它可以显示一个或多个项目的列表。ListBox控件可以包含文本、图像、图标、组合框或复选框等。ListBox控件可以实现多选项的选择，用户可以通过鼠标或键盘来选择一个或多个选项。
+    \subsection{属性}
+    ListBox控件具有以下几个重要属性：
+    \begin{itemize}
+        \item Items：表示ListBox控件中包含的项目。
+        \item SelectedIndex：表示当前选中的项目的索引。
+        \item SelectedItem：表示当前选中的项目。
+        \item SelectedIndices：表示当前选中的项目的索引集合。
+        \item SelectedItems：表示当前选中的项目集合。
+        \item Sorted：表示ListBox控件中的项目是否按字母顺序排序。
+        \item MultiColumn：表示ListBox控件是否显示为多列。
+        \item ColumnWidths：表示ListBox控件中多列的宽度。
+        \item ColumnCount：表示ListBox控件中多列的数量。
+    \end{itemize}
+    \subsection{事件}
+    ListBox控件具有以下几个重要事件：
+    \begin{itemize}
+        \item SelectedIndexChanged：表示当前选中的项目的索引发生改变时触发的事件。
+        \item SelectedItemChanged：表示当前选中的项目发生改变时触发的事件。
+        \item SelectedIndicesChanged：表示当前选中的项目的索引集合发生改变时触发的事件。
+    \end{itemize}
+\section{ComboBox}
+    \subsection{介绍}
+    ComboBox控件是一个下拉列表控件，它可以显示一个或多个项目的列表。ComboBox控件可以包含文本、图像、图标、组合框或复选框等。ComboBox控件可以实现多选项的选择，用户可以通过鼠标或键盘来选择一个或多个选项。
+    \subsection{属性}
+    ComboBox控件具有以下几个重要属性：
+    \begin{itemize}
+        \item Items：表示ComboBox控件中包含的项目。
+        \item SelectedIndex：表示当前选中的项目的索引。
+        \item SelectedItem：表示当前选中的项目。
+        \item SelectedIndices：表示当前选中的项目的索引集合。
+        \item SelectedItems：表示当前选中的项目集合。
+        \item Sorted：表示ComboBox控件中的项目是否按字母顺序排序。
+        \item MultiColumn：表示ComboBox控件是否显示为多列。
+        \item ColumnWidths：表示ComboBox控件中多列的宽度。
+        \item ColumnCount：表示ComboBox控件中多列的数量。
+    \end{itemize}
+    \subsection{事件}
+    ComboBox控件具有以下几个重要事件：
+    \begin{itemize}
+        \item SelectedIndexChanged：表示当前选中的项目的索引发生改变时触发的事件。
+        \item SelectedItemChanged：表示当前选中的项目发生改变时触发的事件。
+        \item SelectedIndicesChanged：表示当前选中的项目的索引集合发生改变时触发的事件。
+        \item DropDown：表示ComboBox控件的下拉列表被打开时触发的事件。
+        \item DropDownClosed：表示ComboBox控件的下拉列表被关闭时触发的事件。
+        \item DropDownStyleChanged：表示ComboBox控件的下拉列表的样式发生改变时触发的事件。
+    \end{itemize}
+
+\section{Timer}
+    \subsection{介绍}
+    Timer控件是一个计时器控件，它可以在一定的时间间隔内触发一个事件。Timer控件可以实现定时任务，例如定时刷新数据、定时发送消息等。
+    \subsection{属性}
+    Timer控件具有以下几个重要属性：
+    \begin{itemize}
+        \item Interval：表示Timer控件的时间间隔，单位为毫秒。
+        \item Enabled：表示Timer控件是否启用。
+        \item Start：表示Timer控件是否开始计时。
+        \item Stop：表示Timer控件是否停止计时。
+        \item Tick：表示Timer控件是否触发Tick事件。
+    \end{itemize}
+    \subsection{事件}
+    Timer控件具有以下几个重要事件：
+    \begin{itemize}
+        \item Tick：表示Timer控件的时间间隔到达时触发的事件。
+    \end{itemize}
+
+
+\section{ProgressBar}
+    \subsection{介绍}
+    ProgressBar控件是一个进度条控件，它可以显示一个进度条，用于显示任务的进度。ProgressBar控件可以实现任务的进度显示，例如下载文件、上传文件、处理数据等。
+    \subsection{属性}
+    ProgressBar控件具有以下几个重要属性：
+    \begin{itemize}
+        \item Maximum：表示ProgressBar控件的最大值。
+        \item Minimum：表示ProgressBar控件的最小值。
+        \item Value：表示ProgressBar控件的当前值。
+        \item Step：表示ProgressBar控件的步进值。
+    \end{itemize}
+    \subsection{事件}
+    ProgressBar控件具有以下几个重要事件：
+    \begin{itemize}
+        \item ValueChanged：表示ProgressBar控件的当前值发生改变时触发的事件。
+    \end{itemize}
+
+
+\end{document}

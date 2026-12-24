@@ -1,0 +1,150 @@
+\documentclass{article}
+
+\usepackage{ctex}[UTF8]
+\usepackage{graphicx}
+\usepackage{listing}
+\usepackage[colorlinks,linkcolor=blue]{hyperref}
+
+\begin{document}
+
+    \begin{titlepage}
+        \centering
+
+        \rule{\textwidth}{1pt}
+        \vspace{0.2\textheight}
+        
+        %标题
+
+        {\Huge 信息系统开发(.NET)  }
+
+        \vspace{0.05\textheight}
+
+        {\Large 第七章作业}
+
+        \vspace{0.025\textheight}
+
+        \rule{0.83\textwidth}{0.4pt}
+
+        \vspace{0.1\textheight}
+
+        %作者
+
+        {\Large  \textsc{陈中浩}}
+
+        \vfill
+
+        {\large 日期: \today}
+        \vspace{0.1\textheight}
+
+        \rule{\textwidth}{1pt}
+
+    \end{titlepage}
+
+    \tableofcontents
+    \newpage
+
+    \section{\huge{关键字的作用}}
+        \subsection{new}
+            new作为关键字来说，只要是new约束。new 约束指定泛型类或方法声明中的类型实参必须有公共的无参数构造函数。 若要使用 new 约束，则该类型不能为抽象类型。
+
+            不过new主要是用于创建类的示例。以下讲述new作为运算符。
+
+            new 本质是一个运算符，主要用于创建对象。
+            \subsubsection{作用}
+                \begin{itemize}
+                    \item 构造函数调用。
+                    \item 目标类型化 new。构造调用表达式由目标确定类型。
+                    \item 数组创建。
+                    \item 匿名类型的实例化。
+                    \item 用户定义的类型可以重载 new 运算符。
+                \end{itemize}
+        \subsection{this}
+        this 关键字指代类的当前实例，还可用作扩展方法的第一个参数的修饰符。
+
+        当在类中定义方法时，this 关键字作为隐式参数传递给方法。 当在实例方法中调用另一个实例方法时，this 关键字作为隐式参数传递给该方法。 
+            \subsubsection{指代类的当前实例}
+                \begin{itemize}
+                    \item 限定类似名称隐藏的成员
+                    \item 将对象作为参数传递给方法
+                    \item 声明索引器
+                \end{itemize}
+            \subsubsection{将对象作为参数传递给方法}
+            扩展方法被定义为静态方法，但它们是通过实例方法语法进行调用的。 它们的第一个参数指定方法操作的类型。 该参数位于 this 修饰符之后。 仅当你使用 using 指令将命名空间显式导入到源代码中之后，扩展方法才位于范围中。
+            
+        \subsection{static}
+        使用 static 修饰符可声明属于类型本身而不是属于特定对象的静态成员。 static 修饰符可用于声明 static 类。 在类、接口和结构中，可以将 static 修饰符添加到字段、方法、属性、运算符、事件和构造函数。 static 修饰符不能用于索引器或终结器。
+
+        静态成员属于类型本身，而不是属于特定对象。 静态成员可通过类型本身进行访问，而不是通过类型的实例进行访问。 静态成员可用于表示与类相关的常量、方法、属性、运算符、事件或构造函数。
+
+        总之，将静态成员看作为类层次。并将静态类当作工具类使用。
+        \subsection{ref}
+        ref 关键字用于指定一个参数是按引用传递的。这意味着当一个方法接受一个 ref 参数时，它实际上接收的是变量本身的引用，而不是变量的副本。因此，在方法内部对参数所做的修改将直接影响原始变量。
+            \subsubsection{作用}
+                \begin{itemize}
+                    \item 按引用传递参数
+                    \item 引用局部变量
+                    \item 引用返回值
+                    \item 引用结构体
+                \end{itemize}
+        \subsection{out}
+        out与ref类似，都按引用传递参数。
+            \subsubsection{out与ref的区别}
+                \begin{itemize}
+                    \item 使用 ref 关键字时，传递的参数必须在方法调用前初始化，而使用 out 关键字时，传递的参数可以在方法内部进行初始化。
+                    \item 在方法内部，使用 ref 关键字的参数必须在方法开始前初始化，而使用 out 关键字的参数则不需要。
+                    \item 在方法签名和调用时，out 关键字必须在两者中都显式指定。
+                \end{itemize}
+        \subsection{params}
+        params 关键字用于指定参数数目可变的方法参数。 当调用方法时，你可以传递 0 个或多个参数。 当方法处理这些参数时，它将它们视为数组。
+
+
+        \subsection{base}
+        base 关键字用于从派生类中访问基类的成员。仅允许基类访问在构造函数、实例方法和实例属性访问器中进行。不能用于静态方法。
+        
+        所访问的基类是类声明中指定的基类。 例如，如果指定 class ClassB : ClassA，则从 ClassB 访问 ClassA 的成员，而不考虑 ClassA 的基类。
+            \subsubsection{使用场景}
+                \begin{itemize}
+                    \item 调用基类上已被其他方法重写的方法。
+                    \item 指定创建派生类实例时应调用的基类构造函数。
+                \end{itemize}
+
+
+    \section{\huge{面向对象的特点}}
+        \subsection{\Large{封装}}
+            \subsubsection{定义}
+            封装是指对象的特性及其行为的组合。这样就可以得到一个“包裹”，其中包含所有属性、方法和事件的定义。
+
+            在OOP中，把对象的数据和操作代码组合在同一个结构中，这就是对象的封装性。将对象的数据字段封闭在对象的内部，外部程序必须而且只能使用正确的方式才能访问要读写的数据字段。
+            \subsubsection{目的}
+            封装有两个目的，一是将方法和数据合并到一个类中；二是控制方法和数据的可访问性。
+
+            利用封装性，可以把相关的数据和操作代码结合在一起，并隐藏实现细节。用这种方式考虑问题，有诸多好处：程序设计更容易进行，更容易理解，程序的体系结构更直观，也更利于多人开发。
+        \subsection{\Large{继承}}
+            \subsubsection{定义}
+            继承是使用已存在的类的定义作为基础建立新类的技术，新类的定义可以增加新的数据或新的功能，也可以用父类的功能，但不能选择性地继承父类。
+
+            继承所描述的是“is-a”的关系，如果有两个对象A和B，若可以描述为“A是B”，则可以表示A继承B，其中B是被继承者称之为父类或者超类，A是继承者称之为子类或者派生类。
+
+            c sharp不允许多重继承，但可以通过接口来实现多重继承的效果。
+
+            \subsubsection{目的}
+            继承的真正目的是可重用性。
+
+            通过继承，用户可以创建类层次结构。可以把希望成为通用代码的代码放在基类中，然后通过基类创建其他子类，它们将继承基类方法。如果两个类具有相似的特性，那么继承将非常有用。
+        \subsection{\Large{多态}}
+            \subsubsection{定义}
+            多态就是指程序中定义的引用变量所指向的具体类型和通过该引用变量发出的方法调用在编程时并不确定，而是在程序运行期间才确定，即一个引用变量倒底会指向哪个类的实例对象，该引用变量发出的方法调用到底是哪个类中实现的方法，必须在由程序运行期间才能决定。
+            \subsubsection{目的}
+            不用修改源程序代码，就可以让引用变量绑定到各种不同的类实现上，从而导致该引用调用的具体方法随之改变，即不修改程序代码就可以改变程序运行时所绑定的具体代码，让程序可以选择多个运行状态.
+    \section{\huge{类的访问修饰符}}
+        \subsection{public}
+            访问不受限制，可以类内和任何类外的代码中访问。
+        \subsection{private}
+            可访问域限定于它所属的类中。
+        \subsection{protected}
+            可访问域限定于它所属的类以其派生类。
+        \subsection{internal}
+            可访问域限定于类所在的程序集中。
+        \subsection{protected internal}
+            protected或者internal。即可访问域限定于类所在的程序集中或者它的派生类。
+\end{document}

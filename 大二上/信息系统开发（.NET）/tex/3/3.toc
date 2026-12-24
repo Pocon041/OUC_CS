@@ -1,0 +1,30 @@
+\contentsline {section}{\numberline {1}\huge {关键字的作用}}{2}{section.1}%
+\contentsline {subsection}{\numberline {1.1}new}{2}{subsection.1.1}%
+\contentsline {subsubsection}{\numberline {1.1.1}作用}{2}{subsubsection.1.1.1}%
+\contentsline {subsection}{\numberline {1.2}this}{2}{subsection.1.2}%
+\contentsline {subsubsection}{\numberline {1.2.1}指代类的当前实例}{2}{subsubsection.1.2.1}%
+\contentsline {subsubsection}{\numberline {1.2.2}将对象作为参数传递给方法}{3}{subsubsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.3}static}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}ref}{3}{subsection.1.4}%
+\contentsline {subsubsection}{\numberline {1.4.1}作用}{3}{subsubsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.5}out}{3}{subsection.1.5}%
+\contentsline {subsubsection}{\numberline {1.5.1}out与ref的区别}{4}{subsubsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.6}params}{4}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}base}{4}{subsection.1.7}%
+\contentsline {subsubsection}{\numberline {1.7.1}使用场景}{4}{subsubsection.1.7.1}%
+\contentsline {section}{\numberline {2}\huge {面向对象的特点}}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}\Large {封装}}{4}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}定义}{4}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}目的}{5}{subsubsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.2}\Large {继承}}{5}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}定义}{5}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}目的}{5}{subsubsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}\Large {多态}}{5}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}定义}{5}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}目的}{6}{subsubsection.2.3.2}%
+\contentsline {section}{\numberline {3}\huge {类的访问修饰符}}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}public}{6}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}private}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}protected}{6}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}internal}{6}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}protected internal}{6}{subsection.3.5}%

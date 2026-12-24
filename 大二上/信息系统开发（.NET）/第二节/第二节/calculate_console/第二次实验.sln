@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "计算圆的面积和周长", "calculate_console\计算圆的面积和周长.csproj", "{31851E2F-1AC9-4BC4-949E-69908359256A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "输出枚举类的序号", "enum_console\输出枚举类的序号.csproj", "{629239FE-6C06-4858-ACFC-A264EB9348ED}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "计算表达式的值1", "count_1\计算表达式的值1.csproj", "{10F32860-EAAA-4A89-9D46-24D094A457D6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "计算表达式的值2", "count_2\计算表达式的值2.csproj", "{EDC3B7FD-BCEE-4158-8820-46C485E5D8C0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31851E2F-1AC9-4BC4-949E-69908359256A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31851E2F-1AC9-4BC4-949E-69908359256A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31851E2F-1AC9-4BC4-949E-69908359256A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31851E2F-1AC9-4BC4-949E-69908359256A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{629239FE-6C06-4858-ACFC-A264EB9348ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{629239FE-6C06-4858-ACFC-A264EB9348ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{629239FE-6C06-4858-ACFC-A264EB9348ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{629239FE-6C06-4858-ACFC-A264EB9348ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{10F32860-EAAA-4A89-9D46-24D094A457D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{10F32860-EAAA-4A89-9D46-24D094A457D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10F32860-EAAA-4A89-9D46-24D094A457D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{10F32860-EAAA-4A89-9D46-24D094A457D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDC3B7FD-BCEE-4158-8820-46C485E5D8C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDC3B7FD-BCEE-4158-8820-46C485E5D8C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDC3B7FD-BCEE-4158-8820-46C485E5D8C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDC3B7FD-BCEE-4158-8820-46C485E5D8C0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {FDFA5F60-E0BE-4329-924F-F41C888FA53E}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "计算阶乘", "Experiment_Form\计算阶乘.csproj", "{254878B3-A779-474E-84E8-0A4161A26971}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "计算矩阵对角线相加", "计算矩阵对角线相乘\计算矩阵对角线相加.csproj", "{433CF313-72F2-483B-A62B-02A25DA51B60}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{254878B3-A779-474E-84E8-0A4161A26971}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{254878B3-A779-474E-84E8-0A4161A26971}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{254878B3-A779-474E-84E8-0A4161A26971}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{254878B3-A779-474E-84E8-0A4161A26971}.Release|Any CPU.Build.0 = Release|Any CPU
+		{433CF313-72F2-483B-A62B-02A25DA51B60}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{433CF313-72F2-483B-A62B-02A25DA51B60}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{433CF313-72F2-483B-A62B-02A25DA51B60}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{433CF313-72F2-483B-A62B-02A25DA51B60}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {645DB0F4-A357-4B9B-B58F-8450C5569943}
+	EndGlobalSection
+EndGlobal
